@@ -87,6 +87,20 @@ return {
       },
     },
   },
+
+  {
+    "nvim-lualine/lualine.nvim",
+    opts = function(_, opts)
+      -- LazyVim puts the clock in the 'lualine_z' section
+      opts.sections.lualine_z = {
+        function()
+          -- %I: Hour (12-hour clock), %M: Minute, %p: AM/PM
+          return " " .. os.date("%I:%M %p")
+        end,
+      }
+    end,
+  },
+
   -- Example: Set colorscheme to tokyonight (default) or others
   {
     "LazyVim/LazyVim",
